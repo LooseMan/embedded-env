@@ -1,10 +1,7 @@
-# Terraformのバージョンを更新する場合は、ここだけ変更する。
-ARG TERRAFORM_VERSION=1.16.5
-
 # ===============================================================================
 # 1. ビルドステージ: Provider mirrorを生成
 # ===============================================================================
-FROM hashicorp/terraform:${TERRAFORM_VERSION} AS terraform-build
+FROM hashicorp/terraform:1.16.5 AS terraform-build
 
 WORKDIR /tmp/provider
 
@@ -19,7 +16,7 @@ RUN mkdir -p /opt/terraform/providers && \
 # ===============================================================================
 # 2. 実行ステージ: Terraformの実行環境
 # ===============================================================================
-FROM hashicorp/terraform:${TERRAFORM_VERSION}
+FROM hashicorp/terraform:1.16.5
 
 # HashiCorp公式イメージはAlpineベースのため、実行に必要なパッケージをapkで導入する。
 # libvirt-libs: libvirt Providerの共有ライブラリ
