@@ -1,7 +1,7 @@
 # ===============================================================================
 # 1. ビルドステージ: Provider mirrorを生成
 # ===============================================================================
-FROM hashicorp/terraform:1.16.5 AS terraform-build
+FROM hashicorp/terraform:1.16 AS terraform-build
 
 WORKDIR /tmp/provider
 
@@ -16,12 +16,14 @@ RUN mkdir -p /opt/terraform/providers && \
 # ===============================================================================
 # 2. 実行ステージ: Terraformの実行環境
 # ===============================================================================
-FROM hashicorp/terraform:1.16.5
+FROM hashicorp/terraform:1.16
 
 # HashiCorp公式イメージはAlpineベースのため、実行に必要なパッケージをapkで導入する。
 # libvirt-libs: libvirt Providerの共有ライブラリ
 # openssh-client: qemu+sshによるリモートlibvirt接続
-RUN apk add --no-cache \
+RUN apk update && \
+    apk upgrade && \
+    apk add --no-cache \
         libvirt-libs \
         openssh-client
 
