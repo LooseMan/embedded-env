@@ -1,0 +1,4 @@
+#!/bin/sh
+exec python3 /path/to/embedded-env/scripts/parent_branch.py "$@"
+
+# sudo install -m 755 parent-branch /usr/local/bin/parent-branch
